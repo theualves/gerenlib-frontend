@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#007A7C" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" />
+
+  <link rel="stylesheet" href="style.css" />
+  <title>Acervus</title>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <img src="./img/logo.svg" alt="Acervus">
+      <p class="text-muted">Gerencie seus livros emprestados</p>
+    </header>
+
+    <section class="card">
+      <h2 id="form-title">Registrar devolução de livros</h2>
+
+      <form id="entry-form">
+        <input type="hidden" id="entry-id" />
+
+        <div class="form-group">
+          <label for="tituloLivro">Título do livro</label>
+          <input type="text" id="tituloLivro" required />
+        </div>
+
+        <div class="form-group">
+          <label for="nomeLeitor">Nome do leitor</label>
+          <input type="text" id="nomeLeitor" required />
+        </div>
+
+        <div class="form-group">
+          <label for="dataDevolucao">Data de devolução</label>
+          <input type="datetime-local" id="dataDevolucao" required />
+        </div>
+
+        <div class="button-group">
+          <button type="submit">Salvar</button>
+          <button type="button" id="cancel-edit" class="secondary hidden">Cancelar edição</button>
+        </div>
+      </form>
+
+      <p id="message" class="message"></p>
+    </section>
+
+    <section class="card">
+      <div class="flex-header">
+        <h2>Histórico de Devoluções</h2>
+        <button id="reload-btn" class="outline">Atualizar</button>
+      </div>
+
+      <div id="entries-list"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
